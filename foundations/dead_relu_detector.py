@@ -31,9 +31,9 @@ class Solution:
         #    with depth AND the last layer's fraction > 0.1
         # 4. 'healthy' if max dead fraction < 0.1
         # 5. 'healthy' otherwise
-        for dead_fraction in dead_fractions:
-            if dead_fraction > 0.5:
-                return 'use_leaky_relu'
+        max_frac = max(dead_fractions)
+        if max_frac > 0.5:
+            return 'use_leaky_relu'
         if dead_fractions[0] > 0.3:
             return 'reinitialize'
         
@@ -43,6 +43,6 @@ class Solution:
                 dead_fac_progress += 1
         if dead_fac_progress == len(dead_fractions) - 1 and dead_fractions[-1] > 0.1:
             return 'reduce_learning_rate'
-        if max(dead_fractions) < 0.1:
+        if max_frac < 0.1:
             return 'healthy' 
         return 'healthy'
